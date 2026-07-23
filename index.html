@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rate your visit · Epic Toys</title>
+  <meta name="description" content="Tell us how your visit to Epic Toys was." />
+  <link rel="icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- cosmic backdrop, echoing the business card -->
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="planet planet--a" aria-hidden="true"></div>
+  <div class="planet planet--b" aria-hidden="true"></div>
+
+  <main class="card" role="main">
+
+    <header class="brand">
+      <img class="brand__logo" src="logo.png" alt="Epic Toys" />
+      <p class="brand__tag">Toys · Ride-ons · Games · Gifts · STEM</p>
+    </header>
+
+    <!-- STEP 1 — the rating -->
+    <section class="step step--rate" data-step="rate">
+      <h1 class="headline">How was your visit?</h1>
+      <p class="sub">Tap the stars to rate us.</p>
+
+      <div class="stars" id="stars" role="radiogroup" aria-label="Rate from 1 to 5 stars">
+        <button class="star" data-value="1" role="radio" aria-checked="false" aria-label="1 star"></button>
+        <button class="star" data-value="2" role="radio" aria-checked="false" aria-label="2 stars"></button>
+        <button class="star" data-value="3" role="radio" aria-checked="false" aria-label="3 stars"></button>
+        <button class="star" data-value="4" role="radio" aria-checked="false" aria-label="4 stars"></button>
+        <button class="star" data-value="5" role="radio" aria-checked="false" aria-label="5 stars"></button>
+      </div>
+      <p class="rating-word" id="ratingWord">&nbsp;</p>
+    </section>
+
+    <!-- STEP 2A — happy path -> Google -->
+    <section class="step is-hidden" data-step="positive">
+      <h2 class="headline headline--sm">Woohoo — thank you! <span class="emoji">🎉</span></h2>
+      <p class="sub">Would you share that on Google? It genuinely helps our little shop.</p>
+      <label class="field-label" for="goodComment">Tell others what you loved <span class="opt">(optional)</span></label>
+      <textarea id="goodComment" class="textarea" rows="4" placeholder="Great collection, friendly staff, found the perfect gift…"></textarea>
+      <button class="btn btn--gold" id="toGoogleBtn">Post on Google ★</button>
+      <p class="fineprint">We'll copy your words so you can paste them straight into Google.</p>
+    </section>
+
+    <!-- STEP 2B — private feedback -->
+    <section class="step is-hidden" data-step="negative">
+      <h2 class="headline headline--sm">We're sorry we missed the mark.</h2>
+      <p class="sub">Tell us what went wrong — this comes straight to us, and nowhere else.</p>
+      <label class="field-label" for="badComment">What can we do better?</label>
+      <textarea id="badComment" class="textarea" rows="4" placeholder="Tell us what happened…"></textarea>
+      <div class="row">
+        <input id="fbName" class="input" type="text" placeholder="Your name (optional)" autocomplete="name" />
+        <input id="fbPhone" class="input" type="tel" placeholder="Phone (optional)" autocomplete="tel" />
+      </div>
+      <p class="err is-hidden" id="badErr">Please add a line or two so we know how to fix it.</p>
+      <button class="btn btn--purple" id="sendFeedbackBtn">Send feedback</button>
+    </section>
+
+    <!-- STEP 3A — after Google handoff -->
+    <section class="step is-hidden" data-step="done-google">
+      <div class="tick">★</div>
+      <h2 class="headline headline--sm">Your review is copied!</h2>
+      <p class="sub">Paste it into the Google box and tap your stars to finish. Thank you so much.</p>
+      <a class="btn btn--gold" id="openGoogleAgain" href="#" target="_blank" rel="noopener">Open Google Reviews</a>
+    </section>
+
+    <!-- STEP 3B — after private feedback -->
+    <section class="step is-hidden" data-step="done-private">
+      <div class="tick">♥</div>
+      <h2 class="headline headline--sm">Thank you — we hear you.</h2>
+      <p class="sub">Your feedback went straight to the Epic Toys team. We'll do better.</p>
+    </section>
+
+    <footer class="foot">
+      <a class="foot__ig" id="igLink" href="#" target="_blank" rel="noopener">Follow us on Instagram</a>
+      <p class="foot__addr">Phadnis Complex, MG Road, near Kothari Market, Indore</p>
+    </footer>
+  </main>
+
+  <!-- little "copied" toast -->
+  <div class="toast is-hidden" id="toast">Review copied — paste it on Google ★</div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+/* ===== Epic Toys — review page styles ===================================
+   Palette pulled from the business card:
+   space-black bg, planet-purple, gold/yellow, white.
+   ======================================================================= */
+
+:root{
+  --bg:        #0a0512;   /* deep space black */
+  --bg-2:      #14082a;   /* purple-tinted black */
+  --panel:     #170a2e;   /* card surface */
+  --panel-2:   #1f1040;   /* inputs */
+  --purple:    #7c2fd4;   /* planet purple */
+  --purple-lt: #a065f0;
+  --purple-dk: #4c1d95;
+  --gold:      #ffc21f;   /* EPIC gold */
+  --gold-dk:   #e0a500;
+  --white:     #ffffff;
+  --muted:     #b9a9d6;   /* soft lavender text */
+  --line:      rgba(160,101,240,.28);
+  --radius:    20px;
+}
+
+*{ box-sizing:border-box; }
+
+html,body{ margin:0; padding:0; }
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #241046 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 60%);
+  color:var(--white);
+  font-family:"Inter", system-ui, sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 16px;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ---- cosmic backdrop ------------------------------------------------- */
+.starfield{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 20% 30%, #fff 50%, transparent),
+    radial-gradient(1.2px 1.2px at 70% 20%, #d9c6ff 50%, transparent),
+    radial-gradient(1px 1px at 40% 70%, #fff 50%, transparent),
+    radial-gradient(1.6px 1.6px at 85% 60%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 15% 80%, #cbb6ff 50%, transparent),
+    radial-gradient(1.2px 1.2px at 90% 85%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 55% 45%, #fff 50%, transparent),
+    radial-gradient(1.3px 1.3px at 33% 12%, #fff 50%, transparent);
+  opacity:.55;
+  animation:twinkle 6s ease-in-out infinite alternate;
+}
+@keyframes twinkle{ from{opacity:.35} to{opacity:.7} }
+
+.planet{
+  position:fixed; z-index:0; pointer-events:none; border-radius:50%;
+  filter:blur(1px); opacity:.5;
+}
+.planet--a{
+  width:120px; height:120px; top:8%; right:-30px;
+  background:radial-gradient(circle at 35% 30%, #9a5cf0, #4c1d95 70%);
+  box-shadow:0 0 60px rgba(124,47,212,.5);
+}
+.planet--b{
+  width:70px; height:70px; bottom:6%; left:-18px;
+  background:radial-gradient(circle at 35% 30%, #ffd45e, #b57e00 75%);
+  box-shadow:0 0 40px rgba(255,194,31,.35);
+  opacity:.35;
+}
+
+/* ---- card ------------------------------------------------------------ */
+.card{
+  position:relative; z-index:1;
+  width:100%; max-width:440px;
+  background:linear-gradient(180deg, var(--panel) 0%, #120726 100%);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02) inset;
+  padding:30px 26px 22px;
+  text-align:center;
+}
+
+/* ---- brand ----------------------------------------------------------- */
+.brand{ margin-bottom:18px; }
+.brand__logo{ width:150px; height:auto; display:block; margin:0 auto 6px; }
+.brand__tag{
+  font-family:"Archivo", sans-serif;
+  font-weight:700; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--purple-lt); margin:2px 0 0;
+}
+
+/* ---- typography ------------------------------------------------------ */
+.headline{
+  font-family:"Archivo", sans-serif; font-weight:900;
+  font-size:26px; line-height:1.1; letter-spacing:-.01em;
+  margin:8px 0 6px;
+}
+.headline--sm{ font-size:22px; }
+.emoji{ font-family:"Inter"; }
+.sub{ color:var(--muted); font-size:15px; line-height:1.5; margin:0 0 16px; }
+
+/* ---- stars ----------------------------------------------------------- */
+.stars{ display:flex; justify-content:center; gap:8px; margin:18px 0 6px; }
+.star{
+  width:48px; height:48px; border:0; background:transparent; cursor:pointer;
+  padding:0; position:relative; transition:transform .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.star::before{
+  content:"★"; font-size:44px; line-height:48px; display:block;
+  color:#3a2a55;                     /* empty star */
+  transition:color .15s ease, transform .15s ease, text-shadow .15s ease;
+}
+.star:hover{ transform:translateY(-2px) scale(1.06); }
+.star.is-on::before{
+  color:var(--gold);
+  text-shadow:0 0 14px rgba(255,194,31,.7);
+}
+.star.is-pop::before{ animation:pop .32s ease; }
+@keyframes pop{ 0%{transform:scale(.6)} 60%{transform:scale(1.25)} 100%{transform:scale(1)} }
+
+.rating-word{
+  font-family:"Archivo",sans-serif; font-weight:800; font-size:14px;
+  letter-spacing:.05em; text-transform:uppercase; color:var(--gold);
+  min-height:20px; margin:6px 0 2px;
+}
+
+/* ---- inputs ---------------------------------------------------------- */
+.field-label{
+  display:block; text-align:left; font-size:13px; font-weight:600;
+  color:var(--muted); margin:4px 2px 6px;
+}
+.opt{ color:#7a6aa0; font-weight:400; }
+.textarea,.input{
+  width:100%; background:var(--panel-2); color:var(--white);
+  border:1px solid var(--line); border-radius:12px;
+  padding:12px 14px; font-family:"Inter",sans-serif; font-size:15px;
+  resize:vertical; transition:border-color .15s ease, box-shadow .15s ease;
+}
+.textarea:focus,.input:focus{
+  outline:none; border-color:var(--purple-lt);
+  box-shadow:0 0 0 3px rgba(160,101,240,.22);
+}
+.textarea::placeholder,.input::placeholder{ color:#6f5f92; }
+.row{ display:flex; gap:10px; margin-top:10px; }
+.row .input{ flex:1; min-width:0; }
+
+/* ---- buttons --------------------------------------------------------- */
+.btn{
+  display:inline-block; width:100%; margin-top:16px;
+  border:0; border-radius:14px; cursor:pointer;
+  font-family:"Archivo",sans-serif; font-weight:800; font-size:16px;
+  letter-spacing:.02em; padding:15px 18px; color:#1a0b2e;
+  text-decoration:none; text-align:center;
+  transition:transform .12s ease, box-shadow .15s ease, filter .15s ease;
+}
+.btn:active{ transform:translateY(1px); }
+.btn--gold{
+  background:linear-gradient(180deg, #ffd45e, var(--gold) 60%, var(--gold-dk));
+  box-shadow:0 10px 26px rgba(255,194,31,.35);
+}
+.btn--gold:hover{ filter:brightness(1.05); box-shadow:0 12px 30px rgba(255,194,31,.5); }
+.btn--purple{
+  background:linear-gradient(180deg, var(--purple-lt), var(--purple) 60%, var(--purple-dk));
+  color:#fff; box-shadow:0 10px 26px rgba(124,47,212,.4);
+}
+.btn--purple:hover{ filter:brightness(1.08); }
+
+.fineprint{ font-size:12px; color:#8a7ab0; margin:10px 0 0; }
+.err{ color:#ff8fa3; font-size:13px; text-align:left; margin:8px 2px 0; }
+
+/* ---- done states ----------------------------------------------------- */
+.tick{
+  width:64px; height:64px; margin:6px auto 10px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:30px; color:var(--gold);
+  background:radial-gradient(circle at 40% 35%, #2a1550, #170a2e);
+  border:1px solid var(--line);
+  box-shadow:0 0 26px rgba(255,194,31,.35);
+  animation:pop .4s ease;
+}
+[data-step="done-private"] .tick{ color:var(--purple-lt); box-shadow:0 0 26px rgba(160,101,240,.4); }
+
+/* ---- footer ---------------------------------------------------------- */
+.foot{ margin-top:22px; padding-top:16px; border-top:1px solid var(--line); }
+.foot__ig{
+  color:var(--purple-lt); font-weight:600; font-size:14px; text-decoration:none;
+}
+.foot__ig:hover{ color:var(--gold); }
+.foot__addr{ color:#6f5f92; font-size:12px; margin:8px 0 0; line-height:1.4; }
+
+/* ---- toast ----------------------------------------------------------- */
+.toast{
+  position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(10px);
+  background:var(--gold); color:#1a0b2e; font-weight:700; font-size:14px;
+  padding:12px 18px; border-radius:12px; z-index:20;
+  box-shadow:0 12px 30px rgba(0,0,0,.4); opacity:0;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ---- utils ----------------------------------------------------------- */
+.is-hidden{ display:none !important; }
+
+/* ---- accessibility --------------------------------------------------- */
+.star:focus-visible,.btn:focus-visible,.textarea:focus-visible,.input:focus-visible,.foot__ig:focus-visible{
+  outline:3px solid var(--purple-lt); outline-offset:3px; border-radius:8px;
+}
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+
+@media (max-width:400px){
+  .card{ padding:24px 18px 18px; }
+  .star{ width:42px; height:42px; }
+  .star::before{ font-size:38px; line-height:42px; }
+  .headline{ font-size:23px; }
+}
